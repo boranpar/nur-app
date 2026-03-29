@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUR — Manevi Yolculuğunuz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#090805;--card:#100E09;--border:#2A2318;--gold:#C9A96E;--gold-light:#E8D5A3;--gold-dim:#7A6A52;--gold-glow:rgba(201,169,110,0.08);--text:#D4C5A9;--text-muted:#8A7D68;--text-dim:#5A4E3C;--white:#F5F0E8}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7;overflow-x:hidden}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,169,110,0.04) 0%,transparent 70%)}
+
+.logo-icon{width:80px;height:80px;margin-bottom:2rem;opacity:0;animation:fadeUp 1s ease forwards}
+.logo-icon svg{width:100%;height:100%}
+
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,5rem);font-weight:300;color:var(--gold);letter-spacing:12px;margin-bottom:0.5rem;opacity:0;animation:fadeUp 1s ease 0.3s forwards}
+.hero .tagline{font-size:clamp(1rem,2.5vw,1.25rem);color:var(--text-muted);font-weight:300;letter-spacing:1px;margin-bottom:3rem;opacity:0;animation:fadeUp 1s ease 0.5s forwards}
+
+.hero .cta-row{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 1s ease 0.7s forwards}
+.btn{padding:14px 32px;border-radius:12px;font-size:15px;font-weight:500;text-decoration:none;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--gold);color:var(--bg);border:none}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+.btn-secondary:hover{border-color:var(--gold);background:var(--gold-glow)}
+
+.scroll-hint{position:absolute;bottom:2rem;opacity:0;animation:fadeUp 1s ease 1s forwards}
+.scroll-hint span{display:block;width:1px;height:40px;background:linear-gradient(var(--gold-dim),transparent);margin:0 auto}
+
+section{padding:6rem 2rem;max-width:1000px;margin:0 auto}
+
+.section-label{font-size:11px;color:var(--gold-dim);letter-spacing:3px;text-transform:uppercase;font-weight:500;margin-bottom:0.5rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:300;color:var(--gold-light);margin-bottom:2rem}
+
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:all 0.3s ease}
+.feature-card:hover{border-color:var(--gold-dim);transform:translateY(-4px)}
+.feature-card .icon{width:48px;height:48px;background:var(--gold-glow);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:22px;color:var(--gold)}
+.feature-card h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;color:var(--gold-light);margin-bottom:0.5rem}
+.feature-card p{font-size:14px;color:var(--text-muted);line-height:1.6}
+
+.ayah-section{text-align:center;padding:4rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:4rem auto;max-width:1000px}
+.ayah-arabic{font-family:'Noto Naskh Arabic',serif;font-size:clamp(1.5rem,4vw,2rem);color:var(--gold-light);direction:rtl;line-height:2.2;margin-bottom:1rem}
+.ayah-turkish{font-size:1rem;color:var(--text);font-style:italic;margin-bottom:0.5rem}
+.ayah-source{font-size:13px;color:var(--text-dim)}
+
+.premium-section{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:3rem 2rem;text-align:center;margin-top:3rem}
+.premium-section .price{font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:var(--gold);font-weight:300;margin:1rem 0}
+.premium-section .period{font-size:14px;color:var(--text-muted)}
+.premium-features{display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;margin:1.5rem 0}
+.premium-features span{padding:6px 14px;background:var(--gold-glow);border:1px solid var(--border);border-radius:999px;font-size:13px;color:var(--text)}
+
+footer{padding:3rem 2rem;text-align:center;border-top:1px solid var(--border);margin-top:4rem}
+footer a{color:var(--gold-dim);text-decoration:none;font-size:14px;margin:0 1rem;transition:color 0.3s}
+footer a:hover{color:var(--gold)}
+footer .copy{font-size:12px;color:var(--text-dim);margin-top:1.5rem}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:600px){
+  .hero h1{letter-spacing:6px}
+  section{padding:3rem 1.5rem}
+  .features{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="logo-icon">
+    <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="80" cy="70" r="45" fill="none" stroke="#C9A96E" stroke-width="4" stroke-dasharray="220 63" stroke-linecap="round"/>
+      <circle cx="80" cy="70" r="7" fill="#C9A96E"/>
+      <line x1="80" y1="25" x2="80" y2="18" stroke="#C9A96E" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h1>NUR</h1>
+  <p class="tagline">Manevi Yolculuğunuz Başlıyor</p>
+  <div class="cta-row">
+    <a href="#ozellikler" class="btn btn-primary">Keşfet</a>
+    <a href="#indir" class="btn btn-secondary">İndir</a>
+  </div>
+  <div class="scroll-hint"><span></span></div>
+</section>
+
+<section id="ozellikler">
+  <div class="section-label">Özellikler</div>
+  <div class="section-title">İhtiyacınız olan her şey, tek uygulamada</div>
+  
+  <div class="features">
+    <div class="feature-card">
+      <div class="icon">🕌</div>
+      <h3>Namaz Vakitleri</h3>
+      <p>Diyanet hesaplama yöntemiyle 81 ilde doğru vakitler. Konum bazlı otomatik güncelleme ve bildirimler.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🧭</div>
+      <h3>Kıble Pusulası</h3>
+      <p>Gerçek zamanlı pusula ile Kabe yönünü bulun. Mesafe bilgisi ve manyetik sapma düzeltmesi.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📖</div>
+      <h3>Kur'an-ı Kerim</h3>
+      <p>114 sure, Diyanet meali, sesli tilavet. Bookmark, arama ve hatim takibi.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📿</div>
+      <h3>Dijital Tesbih</h3>
+      <p>8 zikir preseti, hedef takibi, haptic feedback. Sübhanallah, Elhamdülillah, Allahu Ekber ve daha fazlası.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">✨</div>
+      <h3>99 Esmaül Hüsna</h3>
+      <p>Allah'ın 99 güzel ismi, anlamları ve faziletleri. Arapça okunuş ve Türkçe açıklama.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🤲</div>
+      <h3>Dua Kitaplığı</h3>
+      <p>8 kategoride 50+ dua. Sabah, akşam, namaz, yolculuk duaları. Arapça metin ve Türkçe meal.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ayah-section">
+  <div class="ayah-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+  <div class="ayah-turkish">"Şüphesiz güçlükle beraber bir kolaylık vardır."</div>
+  <div class="ayah-source">İnşirah Suresi, 6. Ayet</div>
+</div>
+
+<section id="premium">
+  <div class="section-label">Premium</div>
+  <div class="section-title">Manevi yolculuğunuzun tüm kapılarını açın</div>
+  
+  <div class="premium-section">
+    <div class="premium-features">
+      <span>Reklamsız deneyim</span>
+      <span>4 özel tema</span>
+      <span>40 günlük programlar</span>
+      <span>Manevi günlük</span>
+      <span>Başarım rozetleri</span>
+    </div>
+    <div class="price">₺249,99</div>
+    <div class="period">/ yıl — ayda sadece ₺21</div>
+    <a href="#indir" class="btn btn-primary" style="margin-top:1.5rem">Premium'a Başla</a>
+  </div>
+</section>
+
+<section id="indir">
+  <div class="section-label">İndir</div>
+  <div class="section-title">Hemen başlayın</div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2rem">
+    <a href="#" class="btn btn-primary" style="padding:16px 36px">App Store'dan İndir</a>
+    <a href="#" class="btn btn-secondary" style="padding:16px 36px">Google Play'den İndir</a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <a href="privacy.html">Gizlilik Politikası</a>
+    <a href="terms.html">Kullanım Koşulları</a>
+    <a href="mailto:boranparmaksiz06@icloud.com">İletişim</a>
+  </div>
+  <div class="copy">© 2026 NUR. Tüm hakları saklıdır.</div>
+</footer>
+
+</body>
+</html>
