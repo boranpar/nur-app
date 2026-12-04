@@ -1,84 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NUR — Gizlilik Politikası</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#090805;color:#D4C5A9;font-family:'DM Sans',sans-serif;line-height:1.8}
-.container{max-width:720px;margin:0 auto;padding:3rem 2rem}
-h1{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:#C9A96E;margin-bottom:0.5rem}
-h2{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:#E8D5A3;margin-top:2.5rem;margin-bottom:0.75rem}
-p{margin-bottom:1rem;font-size:15px;color:#D4C5A9}
-ul{margin-bottom:1rem;padding-left:1.5rem}
-li{margin-bottom:0.5rem;font-size:15px;color:#D4C5A9}
-.date{font-size:13px;color:#8A7D68;margin-bottom:2rem}
-a{color:#C9A96E;text-decoration:none}
-a:hover{color:#E8D5A3}
-.back{display:inline-block;margin-bottom:2rem;font-size:14px;color:#7A6A52}
-.back:hover{color:#C9A96E}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NUR — Gizlilik ve KVKK Aydınlatma Metni</title>
+  <style>
+    body{margin:0;background:#11100e;color:#eee8dc;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{max-width:760px;margin:auto;padding:32px 22px 72px}h1,h2{color:#e4c785;line-height:1.25}h1{font-size:2rem}h2{font-size:1.3rem;margin-top:2rem}
+    a{color:#f3d996}ul{padding-left:1.4rem}li{margin:.4rem 0}.date{color:#b4ad9e;font-size:.9rem}
+  </style>
 </head>
-<body>
-<div class="container">
+<body><main>
+  <h1>NUR — Gizlilik ve KVKK Aydınlatma Metni</h1>
+  <p class="date">Son güncelleme: 4 Aralık 2026</p>
+  <p>Bu metin, NUR: Namaz Vakti, Kuran, Kıble iOS uygulamasındaki veri işlemlerini açıklar. Veri sorumlusu Boran Parmaksız'dır. Sorularınız ve kişisel verilerinize ilişkin talepleriniz için <a href="mailto:boranparmaksiz06@icloud.com">boranparmaksiz06@icloud.com</a> adresine yazabilirsiniz.</p>
 
-<a href="index.html" class="back">← Ana Sayfa</a>
+  <h2>İşlenen veriler, amaç ve yöntem</h2>
+  <ul>
+    <li><strong>Konum:</strong> İzin verirseniz cihazın enlem ve boylamını alırız. Bunlar bulunduğunuz ili belirlemek, namaz vakitlerini getirmek ve kıbleyi göstermek için kullanılır. Konum izni vermeden ili elle seçebilirsiniz. İl ve son konum tercihleri cihazda saklanabilir.</li>
+    <li><strong>İbadet ve uygulama kayıtları:</strong> Namaz işaretleri, zikir, Kuran yer imleri, ilerleme, günlük notları ve tercihler cihazınızda tutulur. Uygulamada hesap açma veya bu kayıtları buluta eşitleme özelliği yoktur. Bu kayıtlar dini yaşama ilişkin bilgi içerebilir.</li>
+    <li><strong>Teknik bağlantı verileri:</strong> Çevrim içi içerik, namaz vakti ve ses isteği yaptığınızda IP adresi gibi bağlantı bilgileri ilgili hizmet sağlayıcıların sunucularına ulaşabilir. Bu veriler hizmetin sunulması ve bağlantı güvenliği kapsamında işlenir.</li>
+  </ul>
+  <p>Konum ve çevrim içi bağlantı işlemleri talep ettiğiniz uygulama işlevlerini sağlamak amacıyla yürütülür (KVKK m. 5/2-c kapsamında hizmetin ifası). Cihazdaki ibadet kayıtları ilgili özelliği kullanmayı seçtiğinizde oluşturulur. Dini yaşama ilişkin verilerin hukuki değerlendirmesi ve gerekli ek tedbirler ayrıca gözden geçirilmektedir.</p>
 
-<h1>Gizlilik Politikası</h1>
-<p class="date">Son güncelleme: 29 Mart 2026</p>
+  <h2>Veri aktarımı ve hizmet sağlayıcılar</h2>
+  <ul>
+    <li><strong>Aladhan:</strong> Namaz vakti sorgusunda enlem ve boylam doğrudan Aladhan API'sine gönderilir. Elle il seçilse de seçilen ilin koordinatları sorguda kullanılabilir. Kıble hesabı ve il seçimi cihaz özelliklerini de kullanır.</li>
+    <li><strong>Supabase:</strong> Kuran ve diğer uygulama içerikleri Supabase'in Avrupa Birliği bölgesindeki sunucularından alınır. İçerik isteklerinde teknik bağlantı verileri işlenebilir. Uygulamanın kişisel ibadet kayıtları bu hizmete eşitlenmez.</li>
+    <li><strong>Ses:</strong> Kuran sesi oynatırken EveryAyah hizmetine bağlantı kurulabilir; sağlayıcı bağlantı verilerini görebilir.</li>
+    <li><strong>Apple:</strong> İzin ve konum hizmetleri, şehir araması, bildirimler, widget ve uygulama dağıtımı iOS/Apple altyapısıyla çalışır.</li>
+  </ul>
+  <p>Bu sağlayıcıların bir kısmı Türkiye dışındadır. Yurt dışı aktarımına ilişkin hukuki güvenceler ayrıca değerlendirilmekte olup bu metin, kurulmamış bir standart sözleşmenin var olduğunu ileri sürmez. Konumun Aladhan'a gönderilmesini istemiyorsanız konum izni vermeyip elle il seçebilirsiniz; çevrim içi namaz vakti sorgusu seçilen ilin koordinatlarını yine gönderebilir.</p>
 
-<p>NUR uygulaması ("Uygulama"), kullanıcılarının gizliliğine saygı duyar. Bu gizlilik politikası, hangi verilerin toplandığını, nasıl kullanıldığını ve nasıl korunduğunu açıklar.</p>
+  <h2>Analitik, reklam ve hesap</h2>
+  <p>NUR ücretsizdir; reklam, abonelik, uygulama içi satın alma ve hesap açma özelliği yoktur. Analitik olaylarının sunucuya gönderimi 4 Aralık 2026'da durduruldu. Önceden tutulan ham analitik kayıtları aynı tarihte silindi. Uygulama artık kalıcı cihaz kimliğiyle kullanım olaylarını sunucuda saklamaz.</p>
 
-<h2>Toplanan Veriler</h2>
+  <h2>Saklama ve silme</h2>
+  <p>Uygulama kayıtları cihazda, siz silene veya uygulama verilerini kaldırana kadar kalır. Uygulamayı kaldırmak uygulama verilerini iOS üzerinden kaldırır; cihaz yedeklerinin yönetimi Apple ayarlarına bağlıdır. Sunucudaki eski analitik olayları silinmiştir. Hizmet sağlayıcıların bağlantı kayıtları kendi saklama koşullarına tabi olabilir.</p>
 
-<p><strong>Konum Verisi:</strong> Namaz vakitlerini ve kıble yönünü hesaplamak için cihazınızın konum bilgisini kullanırız. Konum verisi yalnızca bu amaçla kullanılır ve üçüncü taraflarla paylaşılmaz. Konum verisi cihazınızda yerel olarak saklanır.</p>
+  <h2>Haklarınız ve başvuru</h2>
+  <p>KVKK m. 11 kapsamındaki kişisel verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, amacını ve aktarım alıcılarını öğrenme, düzeltme, silme/yok etme ve şartları varsa itiraz ile zararınızın giderilmesini talep etme haklarınızı kullanabilirsiniz. Talebinizi yukarıdaki e-posta adresine iletin; verilerinizin başkasına açıklanmaması için kimliğinizi doğrulamanız istenebilir. Başvurular en kısa sürede ve en geç 30 gün içinde yanıtlanır. iOS Ayarlar'dan konum iznini kapatabilirsiniz.</p>
 
-<p><strong>Hesap Bilgileri:</strong> Kayıt olmanız durumunda e-posta adresiniz Supabase altyapısında güvenli şekilde saklanır. Şifreniz şifrelenmiş (hashed) olarak tutulur ve hiçbir zaman düz metin olarak saklanmaz.</p>
+  <h2>Çocuklar</h2>
+  <p>Uygulamanın App Store yaş derecesi 4+ olabilir. Konum özelliği izinle çalışır; çocuklara özgü profil veya reklam hedeflemesi yapılmaz. Ebeveynler izinleri iOS ayarlarından yönetebilir.</p>
 
-<p><strong>Kullanım Verileri:</strong> Uygulama içi ilerlemeniz (namaz takibi, zikir sayısı, bookmark'lar, günlük girişleri) cihazınızda yerel olarak ve hesabınız varsa bulut sunucularımızda saklanır.</p>
-
-<p><strong>Reklam:</strong> Uygulamamızda Google AdMob reklamları gösterilmektedir. Google, reklam deneyimini kişiselleştirmek için cihaz tanımlayıcıları kullanabilir. Detaylı bilgi için <a href="https://policies.google.com/privacy" target="_blank">Google Gizlilik Politikası</a>'nı inceleyebilirsiniz.</p>
-
-<h2>Verilerin Kullanımı</h2>
-<ul>
-<li>Namaz vakitlerini doğru hesaplamak için konum verisi</li>
-<li>Kıble yönünü belirlemek için konum verisi</li>
-<li>Kullanıcı ilerleme ve tercihlerini kaydetmek</li>
-<li>Uygulama deneyimini iyileştirmek</li>
-</ul>
-
-<h2>Verilerin Paylaşımı</h2>
-<p>Kişisel verileriniz üçüncü taraflarla paylaşılmaz. Reklam hizmetleri için Google AdMob kullanılmakta olup, Google'ın kendi gizlilik politikası geçerlidir.</p>
-
-<h2>Verilerin Saklanması</h2>
-<ul>
-<li><strong>Yerel veri:</strong> Cihazınızda Hive veritabanında saklanır. Uygulamayı sildiğinizde tüm yerel veriler silinir.</li>
-<li><strong>Bulut veri:</strong> Hesabınız varsa, verileriniz Supabase sunucularında (EU bölgesi) güvenli şekilde saklanır.</li>
-</ul>
-
-<h2>Veri Güvenliği</h2>
-<p>Verilerinizin güvenliği bizim için önemlidir. HTTPS şifreleme, güvenli veritabanı erişimi ve endüstri standartlarında güvenlik önlemleri kullanılmaktadır.</p>
-
-<h2>Kullanıcı Hakları</h2>
-<ul>
-<li>Hesabınızı istediğiniz zaman silebilirsiniz</li>
-<li>Yerel verileri Ayarlar → "Tüm Verileri Sıfırla" ile temizleyebilirsiniz</li>
-<li>Konum iznini istediğiniz zaman cihaz ayarlarından kapatabilirsiniz</li>
-<li>Reklam kişiselleştirmesini cihaz ayarlarından devre dışı bırakabilirsiniz</li>
-</ul>
-
-<h2>Çocukların Gizliliği</h2>
-<p>Uygulamamız 4+ yaş sınıfındadır ve çocuklardan bilerek kişisel veri toplamaz.</p>
-
-<h2>Değişiklikler</h2>
-<p>Bu gizlilik politikası zaman zaman güncellenebilir. Önemli değişiklikler uygulama içinden bildirilecektir.</p>
-
-<h2>İletişim</h2>
-<p>Gizlilik ile ilgili sorularınız için bizimle iletişime geçebilirsiniz:</p>
-<p>E-posta: <a href="mailto:boranparmaksiz06@icloud.com">boranparmaksiz06@icloud.com</a></p>
-
-</div>
-</body>
+  <h2>Değişiklikler</h2>
+  <p>Veri akışı veya bu metin değişirse güncel sürümü bu adreste yayımlarız. Son güncelleme tarihi sayfanın başındadır.</p>
+</main></body>
 </html>
